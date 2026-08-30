@@ -407,9 +407,22 @@
     </div>
   </div>
 
-<script>
-  const WEBHOOK_URL = 'https://SEU_WEBHOOK_AQUI';
+  <form name="raio-x-lead" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="responsavel" />
+    <input type="text" name="crianca" />
+    <input type="text" name="faixaEtaria" />
+    <input type="text" name="p1" />
+    <input type="text" name="p2" />
+    <input type="text" name="p3" />
+    <input type="text" name="p4" />
+    <input type="text" name="p5" />
+    <input type="text" name="perfil" />
+    <input type="tel" name="whatsapp" />
+    <input type="email" name="email" />
+    <input type="text" name="bot-field" />
+  </form>
 
+<script>
   const QUESTIONS = [
     {
       key: 'p1',
@@ -638,30 +651,30 @@
     const perfilKey = calcularPerfil(state.answers);
 
     const payload = {
+      'form-name': 'raio-x-lead',
       responsavel: state.responsavel,
       crianca: state.crianca,
       faixaEtaria: state.faixa,
-      respostas: {
-        p1: state.answers[0],
-        p2: state.answers[1],
-        p3: state.answers[2],
-        p4: state.answers[3],
-        p5: state.answers[4]
-      },
+      p1: state.answers[0],
+      p2: state.answers[1],
+      p3: state.answers[2],
+      p4: state.answers[3],
+      p5: state.answers[4],
       perfil: perfilKey,
       whatsapp: state.whatsapp,
-      email: state.email,
-      timestamp: new Date().toISOString()
+      email: state.email
     };
 
     try {
-      await fetch(WEBHOOK_URL, {
+      await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: Object.keys(payload)
+          .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(payload[key])}`)
+          .join('&')
       });
     } catch (err) {
-      console.error('Falha ao enviar dados para o webhook:', err);
+      console.error('Falha ao enviar dados para o Netlify Forms:', err);
     }
 
     showResult(perfilKey);
