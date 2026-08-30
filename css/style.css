@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Raio-X Emocional — Oficina das Emoções
+   Paleta oficial e estrutura base
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial */
+  --color-text: #1d2141;
+  --color-yellow: #fdd316;
+  --color-red: #cb1a1c;
+  --color-pink: #eb649f;
+  --color-blue: #66a3d7;
+  --color-purple: #874a97;
+
+  --color-bg: #fafafb;
+  --color-card: #ffffff;
+
+  --shadow-soft: 0 2px 8px rgba(29, 33, 65, 0.06), 0 1px 2px rgba(29, 33, 65, 0.04);
+  --shadow-soft-hover: 0 6px 16px rgba(29, 33, 65, 0.1), 0 2px 4px rgba(29, 33, 65, 0.06);
+
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Header ---------- */
+
+.app-header {
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.app-header__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-header__logo {
+  height: 64px;
+  width: auto;
+}
+
+/* ---------- Main ---------- */
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 24px;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-soft-hover);
+}
+
+/* ---------- Footer ---------- */
+
+.app-footer {
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  opacity: 0.6;
+}
