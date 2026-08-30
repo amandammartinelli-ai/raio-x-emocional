@@ -1,34 +1,701 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raio-X Emocional | Oficina das Emoções</title>
-  <link rel="icon" href="/logo-oficina-das-emocoes.png" type="image/png" />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raio-X Emocional | Oficina das Emoções</title>
+<link rel="icon" href="logo-oficina-das-emocoes.png" type="image/png" />
+<style>
+  :root {
+    --color-text: #1D2141;
+    --color-btn: #66A3D7;
+    --color-btn-hover: #5591C5;
+    --color-accent: #874A97;
+    --color-progress: #FDD316;
+    --color-progress-bg: #E5E7EB;
+    --color-bg: #FAFAFB;
+    --color-card: #FFFFFF;
+    --color-border: #E5E7EB;
+    --vulcao: #CB1A1C;
+    --vulcao-bg: #FEE2E2;
+    --caracol: #66A3D7;
+    --caracol-bg: #E0F2FE;
+    --negociador: #D97706;
+    --negociador-bg: #FEF3C7;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2.5rem 1rem;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background-color: var(--color-card);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(29, 33, 65, 0.08), 0 2px 8px rgba(29, 33, 65, 0.05);
+    padding: 2.5rem 2.25rem;
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding: 1.25rem 0.75rem;
+    }
+    .card {
+      padding: 1.75rem 1.25rem;
+      border-radius: 18px;
+    }
+  }
+
+  .logo {
+    max-height: 70px;
+    margin: 0 auto 1.5rem auto;
+    display: block;
+  }
+
+  .progress-wrap {
+    display: none;
+    margin-bottom: 1.75rem;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--color-progress-bg);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--color-progress);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+    animation: fadeSlideIn 0.4s ease;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tag {
+    display: inline-block;
+    background-color: var(--negociador-bg);
+    color: var(--negociador);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+    line-height: 1.3;
+    margin: 0 0 0.75rem 0;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    margin: 0 0 1.5rem 0;
+  }
+
+  p.subtitle {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #4b4f6b;
+    margin: 0 0 1.75rem 0;
+  }
+
+  label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0 0 0.4rem 0;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"] {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--color-text);
+    margin-bottom: 1.25rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+    font-family: inherit;
+  }
+
+  input[type="text"]:focus,
+  input[type="tel"]:focus,
+  input[type="email"]:focus {
+    border-color: var(--color-btn);
+  }
+
+  .btn-primary {
+    width: 100%;
+    background-color: var(--color-btn);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-btn-hover);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .age-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .option-card {
+    border: 2px solid var(--color-border);
+    border-radius: 14px;
+    padding: 0.95rem 1.1rem;
+    cursor: pointer;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  .option-card:hover {
+    border-color: var(--color-btn);
+  }
+
+  .option-card:active {
+    transform: scale(0.99);
+  }
+
+  .option-card.selected {
+    border-color: var(--color-accent);
+    background-color: #f5eef8;
+    font-weight: 600;
+  }
+
+  .question-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .question-prompt {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .result-badge .emoji {
+    font-size: 1.3rem;
+  }
+
+  .result-synthesis {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #4b4f6b;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .result-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.75rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .result-points li {
+    padding-left: 1.75rem;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .result-points li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--color-btn);
+  }
+
+  .turma-box {
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: 16px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .turma-box .turma-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-accent);
+    margin: 0 0 0.4rem 0;
+  }
+
+  .turma-box .turma-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .btn-whatsapp {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    background-color: #25D366;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-whatsapp:hover {
+    background-color: #1EBE5A;
+  }
+</style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="app-header__inner">
-      <img
-        class="app-header__logo"
-        src="/logo-oficina-das-emocoes.png"
-        alt="Oficina das Emoções"
-      />
+  <div class="card">
+    <img class="logo" src="logo-oficina-das-emocoes.png" alt="Oficina das Emoções" />
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
     </div>
-  </header>
 
-  <main id="app" class="app-main">
-    <!-- As etapas do Raio-X Emocional serão renderizadas aqui -->
-    <div class="card">
-      <p>Estrutura base pronta. Aguardando a Etapa 1 (Ecrã Inicial e Dados).</p>
+    <div id="screens">
+
+      <section class="screen" data-screen="hero">
+        <span class="tag">Diagnóstico Rápido de 2 Minutos</span>
+        <h1>Raio-X Emocional do Teu Filho(a)</h1>
+        <p class="subtitle">Descubra se a reação predominante dele é "Vulcão", "Caracol" ou "Negociador" e o mapa prático para educar com firmeza, calma e sem exaustão.</p>
+        <button class="btn-primary" id="startBtn">Iniciar Raio-X Gratuito</button>
+      </section>
+
+      <section class="screen" data-screen="identify">
+        <h2>Vamos começar</h2>
+        <form id="identifyForm">
+          <label for="inputResponsavel">Nome do Responsável</label>
+          <input type="text" id="inputResponsavel" placeholder="O teu nome" required />
+
+          <label for="inputCrianca">Nome da Criança</label>
+          <input type="text" id="inputCrianca" placeholder="Nome da criança" required />
+
+          <label>Faixa Etária</label>
+          <div class="age-cards" id="ageCards">
+            <div class="option-card" data-age="6-8">6 a 8 anos</div>
+            <div class="option-card" data-age="9-11">9 a 11 anos</div>
+            <div class="option-card" data-age="12-13">12 a 13 anos</div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="continueBtn" disabled>Continuar</button>
+        </form>
+      </section>
+
+      <section class="screen" data-screen="question">
+        <p class="question-label" id="questionLabel"></p>
+        <p class="question-prompt" id="questionPrompt"></p>
+        <div class="options-container" id="optionsContainer"></div>
+      </section>
+
+      <section class="screen" data-screen="lead">
+        <h2 id="leadTitle">O Raio-X está pronto!</h2>
+        <p class="subtitle" id="leadSubtitle">Insere os teus dados para desbloquear a análise completa e a rota recomendada.</p>
+        <form id="leadForm">
+          <label for="inputWhatsapp">WhatsApp (com indicativo)</label>
+          <input type="tel" id="inputWhatsapp" placeholder="+351 912 345 678" required />
+
+          <label for="inputEmail">E-mail</label>
+          <input type="email" id="inputEmail" placeholder="oteuemail@exemplo.com" required />
+
+          <button type="submit" class="btn-primary" id="submitLeadBtn">Ver Resultado e Rota Recomendada</button>
+        </form>
+      </section>
+
+      <section class="screen" data-screen="result">
+        <div class="result-badge" id="resultBadge">
+          <span class="emoji" id="resultEmoji"></span>
+          <span id="resultName"></span>
+        </div>
+        <p class="result-synthesis" id="resultSynthesis"></p>
+        <ul class="result-points" id="resultPoints"></ul>
+
+        <div class="turma-box">
+          <p class="turma-label">Turma Recomendada pela Oficina das Emoções</p>
+          <p class="turma-name" id="turmaName"></p>
+        </div>
+
+        <a class="btn-whatsapp" id="whatsappCta" href="#" target="_blank" rel="noopener">Falar com a Equipa no WhatsApp</a>
+      </section>
+
     </div>
-  </main>
+  </div>
 
-  <footer class="app-footer">
-    <p>&copy; <span id="year"></span> Oficina das Emoções</p>
-  </footer>
+<script>
+  const WEBHOOK_URL = 'https://SEU_WEBHOOK_AQUI';
 
-  <script src="js/app.js"></script>
+  const QUESTIONS = [
+    {
+      key: 'p1',
+      label: 'Frustração',
+      prompt: 'Quando algo não sai como ele(a) espera, a reação mais comum é:',
+      options: [
+        { type: 'V', text: 'Explode na hora: grita, chora alto, bate portas ou demonstra raiva intensa.' },
+        { type: 'C', text: 'Fecha-se: emburra, recusa-se a falar, isola-se no quarto ou diz que não se importa.' },
+        { type: 'N', text: 'Argumenta sem parar: questiona regras, procura brechas e desgasta a conversa.' }
+      ]
+    },
+    {
+      key: 'p2',
+      label: 'Erro ou Perda',
+      prompt: 'Quando comete um erro ou perde (um jogo, uma discussão), o que costuma acontecer?',
+      options: [
+        { type: 'V', text: 'Perde o controlo, atira objetos ou culpa logo quem estiver por perto.' },
+        { type: 'C', text: 'Fica inseguro(a), entristece, acha que "não é capaz" e desiste com facilidade.' },
+        { type: 'N', text: 'Inventa desculpas, tenta mudar as regras ou justifica o erro sem assumir a responsabilidade.' }
+      ]
+    },
+    {
+      key: 'p3',
+      label: 'Convivência Social',
+      prompt: 'Na relação com outras crianças ou amigos, como costuma comportar-se?',
+      options: [
+        { type: 'V', text: 'Quer impor as suas vontades e irrita-se com facilidade quando não é ouvido(a).' },
+        { type: 'C', text: 'Fica mais retraído(a), tem receio de errar ou de se expor em grupo.' },
+        { type: 'N', text: 'Gosta de liderar, mas entra em disputas frequentes para manter o controlo.' }
+      ]
+    },
+    {
+      key: 'p4',
+      label: 'Transições e Ecrãs',
+      prompt: 'Na hora de desligar o ecrã ou mudar de atividade, o que normalmente acontece?',
+      options: [
+        { type: 'V', text: 'Gera um confronto direto, com birra ou resistência agressiva.' },
+        { type: 'C', text: 'Procrastina em silêncio, enrola e precisa de supervisão constante para agir.' },
+        { type: 'N', text: 'Pede "só mais 5 minutos", tenta negociar acordos extras e adia a ação.' }
+      ]
+    },
+    {
+      key: 'p5',
+      label: 'Maior Desejo',
+      prompt: 'Qual é o teu maior desejo para o desenvolvimento emocional dele(a) neste momento?',
+      options: [
+        { type: 'V', text: 'Aprender a gerir a raiva e ter autorregulação diante dos limites.' },
+        { type: 'C', text: 'Desenvolver autoconfiança, resiliência e comunicação segura.' },
+        { type: 'N', text: 'Conquistar cooperação genuína, escuta e respeito aos combinados.' }
+      ]
+    }
+  ];
+
+  const PROFILES = {
+    V: {
+      name: 'Vulcão',
+      emoji: '🌋',
+      color: 'var(--vulcao)',
+      bg: 'var(--vulcao-bg)',
+      synthesis: (crianca) => `${crianca} sente as emoções de forma intensa e mostra isso imediatamente para o mundo. É um sinal de grande vitalidade emocional — o trabalho agora é dar-lhe ferramentas para transformar essa força em autorregulação, sem apagar a intensidade que o(a) torna único(a).`,
+      points: [
+        'Autorregulação emocional: técnicas de respiração e pausa antes de agir.',
+        'Vocabulário emocional para nomear a raiva antes que "exploda".',
+        'Estratégias de calma ativa (movimento, água, contagem) para descarregar tensão.'
+      ]
+    },
+    C: {
+      name: 'Caracol',
+      emoji: '🐌',
+      color: 'var(--caracol)',
+      bg: 'var(--caracol-bg)',
+      synthesis: (crianca) => `${crianca} tende a guardar as emoções para dentro, protegendo-se ao recuar em vez de se expor. É um sinal de sensibilidade e cuidado — o trabalho agora é ajudá-lo(a) a sentir-se seguro(a) o suficiente para sair da concha e expressar o que sente.`,
+      points: [
+        'Construção de autoconfiança para se expressar sem medo de errar.',
+        'Espaço seguro e regular para falar sobre sentimentos, sem julgamento.',
+        'Desenvolvimento de resiliência diante de frustrações e desafios sociais.'
+      ]
+    },
+    N: {
+      name: 'Negociador',
+      emoji: '🧭',
+      color: 'var(--negociador)',
+      bg: 'var(--negociador-bg)',
+      synthesis: (crianca) => `${crianca} usa a inteligência e as palavras para testar limites e tentar reequilibrar a balança a seu favor. É um sinal de excelente capacidade de argumentação — o trabalho agora é canalizar essa habilidade para a cooperação genuína, em vez do desgaste constante.`,
+      points: [
+        'Consistência e firmeza nos limites já combinados, sem reabrir negociação.',
+        'Cooperação genuína a partir da escuta ativa, não da barganha.',
+        'Responsabilização pelos próprios erros, sem desculpas ou justificações.'
+      ]
+    }
+  };
+
+  const TURMAS = {
+    '6-8': 'Turma de Alfabetização Emocional e Regulação Básica',
+    '9-11': 'Turma de Gestão de Conflitos e Responsabilidade',
+    '12-13': 'Turma de Inteligência Relacional e Autonomia'
+  };
+
+  const FAIXA_LABELS = {
+    '6-8': '6 a 8 anos',
+    '9-11': '9 a 11 anos',
+    '12-13': '12 a 13 anos'
+  };
+
+  const TOTAL_STEPS = 7;
+
+  const state = {
+    responsavel: '',
+    crianca: '',
+    faixa: '',
+    answers: [null, null, null, null, null],
+    currentQuestion: 0,
+    whatsapp: '',
+    email: ''
+  };
+
+  const progressWrap = document.getElementById('progressWrap');
+  const progressFill = document.getElementById('progressFill');
+
+  function goTo(screenName) {
+    document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
+    const target = document.querySelector(`[data-screen="${screenName}"]`);
+    void target.offsetWidth;
+    target.classList.add('active');
+    updateProgress(screenName);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress(screenName) {
+    let step = 0;
+    if (screenName === 'identify') step = 1;
+    else if (screenName === 'question') step = 2 + state.currentQuestion;
+    else if (screenName === 'lead') step = 7;
+
+    if (step === 0) {
+      progressWrap.style.display = 'none';
+      return;
+    }
+    progressWrap.style.display = 'block';
+    progressFill.style.width = `${(step / TOTAL_STEPS) * 100}%`;
+  }
+
+  document.getElementById('startBtn').addEventListener('click', () => {
+    goTo('identify');
+  });
+
+  const ageCards = document.querySelectorAll('#ageCards .option-card');
+  const continueBtn = document.getElementById('continueBtn');
+  const inputResponsavel = document.getElementById('inputResponsavel');
+  const inputCrianca = document.getElementById('inputCrianca');
+
+  function checkIdentifyValid() {
+    const valid = inputResponsavel.value.trim() && inputCrianca.value.trim() && state.faixa;
+    continueBtn.disabled = !valid;
+  }
+
+  ageCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      ageCards.forEach((c) => c.classList.remove('selected'));
+      card.classList.add('selected');
+      state.faixa = card.dataset.age;
+      checkIdentifyValid();
+    });
+  });
+
+  inputResponsavel.addEventListener('input', checkIdentifyValid);
+  inputCrianca.addEventListener('input', checkIdentifyValid);
+
+  document.getElementById('identifyForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.responsavel = inputResponsavel.value.trim();
+    state.crianca = inputCrianca.value.trim();
+    state.currentQuestion = 0;
+    renderQuestion();
+    goTo('question');
+  });
+
+  const questionLabel = document.getElementById('questionLabel');
+  const questionPrompt = document.getElementById('questionPrompt');
+  const optionsContainer = document.getElementById('optionsContainer');
+
+  function renderQuestion() {
+    const q = QUESTIONS[state.currentQuestion];
+    questionLabel.textContent = q.label;
+    questionPrompt.textContent = q.prompt;
+    optionsContainer.innerHTML = '';
+
+    q.options.forEach((opt) => {
+      const div = document.createElement('div');
+      div.className = 'option-card';
+      div.textContent = opt.text;
+      div.addEventListener('click', () => selectAnswer(opt.type));
+      optionsContainer.appendChild(div);
+    });
+  }
+
+  function selectAnswer(type) {
+    state.answers[state.currentQuestion] = type;
+
+    if (state.currentQuestion < QUESTIONS.length - 1) {
+      state.currentQuestion += 1;
+      renderQuestion();
+      goTo('question');
+    } else {
+      const leadTitle = document.getElementById('leadTitle');
+      leadTitle.textContent = `O Raio-X do(a) ${state.crianca} está pronto!`;
+      goTo('lead');
+    }
+  }
+
+  function calcularPerfil(answers) {
+    const counts = { V: 0, C: 0, N: 0 };
+    answers.forEach((a) => counts[a]++);
+    const max = Math.max(counts.V, counts.C, counts.N);
+    const tied = Object.keys(counts).filter((k) => counts[k] === max);
+    if (tied.length === 1) return tied[0];
+    const p5 = answers[4];
+    return tied.includes(p5) ? p5 : tied[0];
+  }
+
+  document.getElementById('leadForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    state.whatsapp = document.getElementById('inputWhatsapp').value.trim();
+    state.email = document.getElementById('inputEmail').value.trim();
+
+    const perfilKey = calcularPerfil(state.answers);
+
+    const payload = {
+      responsavel: state.responsavel,
+      crianca: state.crianca,
+      faixaEtaria: state.faixa,
+      respostas: {
+        p1: state.answers[0],
+        p2: state.answers[1],
+        p3: state.answers[2],
+        p4: state.answers[3],
+        p5: state.answers[4]
+      },
+      perfil: perfilKey,
+      whatsapp: state.whatsapp,
+      email: state.email,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {
+      console.error('Falha ao enviar dados para o webhook:', err);
+    }
+
+    showResult(perfilKey);
+  });
+
+  function showResult(perfilKey) {
+    const profile = PROFILES[perfilKey];
+
+    const resultBadge = document.getElementById('resultBadge');
+    resultBadge.style.backgroundColor = profile.bg;
+    resultBadge.style.color = profile.color;
+    document.getElementById('resultEmoji').textContent = profile.emoji;
+    document.getElementById('resultName').textContent = `Perfil ${profile.name}`;
+
+    document.getElementById('resultSynthesis').textContent = profile.synthesis(state.crianca);
+
+    const pointsList = document.getElementById('resultPoints');
+    pointsList.innerHTML = '';
+    profile.points.forEach((point) => {
+      const li = document.createElement('li');
+      li.textContent = point;
+      pointsList.appendChild(li);
+    });
+
+    document.getElementById('turmaName').textContent = TURMAS[state.faixa];
+
+    const faixaLabel = FAIXA_LABELS[state.faixa];
+    const mensagem = `Olá! Acabei de concluir o Raio-X Emocional do(a) ${state.crianca} (${faixaLabel}) e o perfil predominante foi ${profile.name} ${profile.emoji}. Gostava de saber mais sobre a rota recomendada da Oficina das Emoções.`;
+    document.getElementById('whatsappCta').href = `https://wa.me/351926791156?text=${encodeURIComponent(mensagem)}`;
+
+    goTo('result');
+  }
+
+  goTo('hero');
+</script>
 </body>
 </html>
